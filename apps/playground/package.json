@@ -21,16 +21,16 @@
     "@checodo/better-auth-waitlist": "workspace:*",
     "better-auth": "catalog:",
     "geist": "^1.9.2",
-    "next": "16.4.6",
+    "next": "16.5.0",
     "react": "^19.3.0",
     "react-dom": "^19.3.0"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.3.3",
     "@types/node": "catalog:",
-    "@types/react": "^19.3.0",
+    "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
-    "postcss": "^8.5.33",
+    "postcss": "^8.5.34",
     "tailwindcss": "^4.3.3",
     "typescript": "catalog:"
   }
