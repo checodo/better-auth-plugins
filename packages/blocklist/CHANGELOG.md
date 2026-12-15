@@ -1,5 +1,11 @@
 # @checodo/better-auth-blocklist
 
+## 0.4.2
+
+### Patch Changes
+
+- ba05324: Require `better-auth` and `@better-auth/core` 1.7.30 or a later 1.x release (was 1.7.27). It brings better-auth's recent fixes, such as deleting a user and revoking sessions no longer reporting success when nothing was deleted or revoked. The plugins' own behavior is unchanged.
+
 ## 0.4.1
 
 ### Patch Changes
