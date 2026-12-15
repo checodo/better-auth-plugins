@@ -1,5 +1,12 @@
 # @checodo/better-auth-normalize
 
+## 0.2.2
+
+### Patch Changes
+
+- ba05324: Require `better-auth` and `@better-auth/core` 1.7.30 or a later 1.x release (was 1.7.27). It brings better-auth's recent fixes, such as deleting a user and revoking sessions no longer reporting success when nothing was deleted or revoked. The plugins' own behavior is unchanged.
+- ba05324: Depend on `libphonenumber-js` 1.13.18 or later, for its newest phone number metadata.
+
 ## 0.2.1
 
 ### Patch Changes
