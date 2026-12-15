@@ -47,7 +47,7 @@ official plugins (`username`, `organization`, `admin`, ...).
   the docs site can lag behind the code.
 - Plugins are small, opt-in, and typed end to end (server and client).
 - Every plugin ships with tests and a docs page.
-- Runtime: Node 24 (`.nvmrc`), pnpm 12 (pinned in `packageManager`).
+- Runtime: Node 26 (`.nvmrc`), pnpm 12 (pinned in `packageManager`).
 - Tooling: Biome 2 (lint + format), Lefthook (pre-commit), Vitest, tsdown,
   Changesets, publint and arethetypeswrong (package checks). Do not add
   ESLint or Prettier.
