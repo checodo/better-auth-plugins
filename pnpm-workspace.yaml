@@ -25,7 +25,7 @@ skills:
 
 catalog:
   "@better-auth/core": ^1.7.30
-  "@types/node": ^24.19.5
+  "@types/node": ^26.6.12
   better-auth: ^1.7.30
   typescript: ^5.9.3
   vitest: ^5.1.2

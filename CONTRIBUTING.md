@@ -8,7 +8,7 @@ privately as described in [SECURITY.md](./SECURITY.md).
 
 ## Setup
 
-- **Node 24**, the exact version is in `.nvmrc` (`nvm use`). It is
+- **Node 26**, the exact version is in `.nvmrc` (`nvm use`). It is
   enforced (`engines` with `engine-strict`), so other versions refuse to
   install. Tests and the playground rely on Node's built-in
   `node:sqlite`, and the lists script runs TypeScript directly.
@@ -515,7 +515,7 @@ once by the maintainer, without a token, through npm's staged publishing.
 (The release workflow stops with an error pointing here if a package
 isn't on npm yet.)
 
-Locally, with Node 24 (`nvm use` in the repository, `nvm use 24`
+Locally, with Node 26 (`nvm use` in the repository, `nvm use 26`
 elsewhere: npm 11.15 or newer has `npm stage` and `npm trust`), signed in with the maintainer's npm account (`npm login`,
 2FA in the browser):
 

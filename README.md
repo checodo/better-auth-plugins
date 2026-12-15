@@ -101,7 +101,7 @@ package's changelog says so.
 
 ## Contributing
 
-Requires Node 24 (see `.nvmrc`) and pnpm 12 (pinned in `package.json`).
+Requires Node 26 (see `.nvmrc`) and pnpm 12 (pinned in `package.json`).
 
 ```bash
 pnpm install

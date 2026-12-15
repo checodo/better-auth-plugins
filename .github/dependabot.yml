@@ -33,7 +33,7 @@ updates:
         update-types: [minor, patch]
     ignore:
       # The types follow the Node version the project runs on (.nvmrc,
-      # Node 24): newer majors describe APIs Node 24 doesn't have.
+      # Node 26): newer majors describe APIs Node 26 doesn't have.
       # Raise both together when moving to a new Node version.
       - dependency-name: "@types/node"
         update-types: ["version-update:semver-major"]
