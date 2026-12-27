@@ -1,5 +1,12 @@
 # @checodo/better-auth-normalize
 
+## 0.2.3
+
+### Patch Changes
+
+- 2e1983b: Require `better-auth` and `@better-auth/core` 1.7.31 or a later 1.x release (was 1.7.30). It brings better-auth's recent fixes, such as API key requests no longer receiving session cookies that kept working after the key was deleted. The plugins' own behavior is unchanged.
+- 2e1983b: Depend on `libphonenumber-js` 1.13.19 or later, for its newest phone number metadata.
+
 ## 0.2.2
 
 ### Patch Changes

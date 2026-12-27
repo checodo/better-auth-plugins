@@ -1,5 +1,11 @@
 # @checodo/better-auth-audit-log
 
+## 0.3.4
+
+### Patch Changes
+
+- 2e1983b: Require `better-auth` and `@better-auth/core` 1.7.31 or a later 1.x release (was 1.7.30). It brings better-auth's recent fixes, such as API key requests no longer receiving session cookies that kept working after the key was deleted. The plugins' own behavior is unchanged.
+
 ## 0.3.3
 
 ### Patch Changes
