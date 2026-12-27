@@ -12,11 +12,7 @@ import type { WaitlistSchema } from "./schema";
  * - `registered`  created an account; the invite is used up
  */
 export type WaitlistEntryStatus =
-  | "unconfirmed"
-  | "pending"
-  | "approved"
-  | "rejected"
-  | "registered";
+  "unconfirmed" | "pending" | "approved" | "rejected" | "registered";
 
 /** An entry as stored in the `waitlistEntry` table. */
 export interface WaitlistEntry {

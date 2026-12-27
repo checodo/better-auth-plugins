@@ -50,9 +50,9 @@
     "typescript": "catalog:"
   },
   "engines": {
-    "node": "^26.15.0",
+    "node": "^26.15.1",
     "pnpm": "^12.18.0"
   },
-  "packageManager": "pnpm@12.21.0",
+  "packageManager": "pnpm@12.31.0",
   "private": true
 }

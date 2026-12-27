@@ -24,14 +24,7 @@ export type BlocklistTarget = "email" | "username" | "organization" | "team" | "
  * other target takes everything but `cidr` and `country`.
  */
 export type BlocklistMatchType =
-  | "exact"
-  | "domain"
-  | "prefix"
-  | "suffix"
-  | "contains"
-  | "regex"
-  | "cidr"
-  | "country";
+  "exact" | "domain" | "prefix" | "suffix" | "contains" | "regex" | "cidr" | "country";
 
 export interface BlocklistRuleInput {
   /** The pattern to match against: an address, a domain, a username, a regex source, ... */
