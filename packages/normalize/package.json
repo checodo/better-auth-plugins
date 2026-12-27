@@ -67,7 +67,7 @@
     "better-auth": "catalog:"
   },
   "dependencies": {
-    "libphonenumber-js": "^1.13.18",
+    "libphonenumber-js": "^1.13.19",
     "zod": "catalog:"
   },
   "devDependencies": {
