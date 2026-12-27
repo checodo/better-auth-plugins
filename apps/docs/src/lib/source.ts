@@ -28,7 +28,10 @@ export const source = loader({
 /** The docs as Markdown for LLMs and AI agents, see https://fumadocs.dev/docs/integrations/llms */
 export const docsLlms = llms(source, {
   renderPage: async (page) => {
-    const body = await page.data.getText("processed", { components: getMarkdownComponents() });
+    // The page again, with the Markdown components passed to its content.
+    const { data } =
+      source.getPage(page.slugs, { props: { components: getMarkdownComponents() } }) ?? page;
+    const body = await data.getText("processed");
     const description = page.data.description ? `\n\n${page.data.description}` : "";
     return `# ${page.data.title} (${page.url})${description}\n\n${body}`;
   },
