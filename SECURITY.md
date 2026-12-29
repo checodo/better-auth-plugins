@@ -43,15 +43,17 @@ With your permission, we credit you in the advisory.
 
 ## Supported versions
 
-| Package                               | Supported versions | Security fixes |
-| ------------------------------------- | ------------------ | -------------- |
-| `@checodo/better-auth-audit-log`      | latest release     | yes            |
-| `@checodo/better-auth-authentication` | latest release     | yes            |
-| `@checodo/better-auth-blocklist`      | latest release     | yes            |
-| `@checodo/better-auth-referral`       | latest release     | yes            |
-| `@checodo/better-auth-waitlist`       | latest release     | yes            |
-| any of them                           | older releases     | no             |
-| any of them                           | `canary` versions  | no             |
+| Package                                | Supported versions | Security fixes |
+| -------------------------------------- | ------------------ | -------------- |
+| `@checodo/better-auth-audit-log`       | latest release     | yes            |
+| `@checodo/better-auth-authentication`  | latest release     | yes            |
+| `@checodo/better-auth-blocklist`       | latest release     | yes            |
+| `@checodo/better-auth-normalize`       | latest release     | yes            |
+| `@checodo/better-auth-referral`        | latest release     | yes            |
+| `@checodo/better-auth-security-alerts` | latest release     | yes            |
+| `@checodo/better-auth-waitlist`        | latest release     | yes            |
+| any of them                            | older releases     | no             |
+| any of them                            | `canary` versions  | no             |
 
 Only the latest release of each plugin gets security fixes. While the
 plugins are on `0.x`, fixes come as a new release of the newest `0.x`

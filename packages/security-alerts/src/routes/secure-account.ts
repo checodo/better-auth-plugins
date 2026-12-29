@@ -15,6 +15,7 @@ import {
 } from "../alerts";
 import { expireDevices } from "../devices";
 import { SECURITY_ALERTS_ERROR_CODES } from "../error-codes";
+import { markSecured } from "../secured";
 import type { ResolvedSecurityAlertsOptions, SecurityAlertsPasswordAction } from "../types";
 
 const tokenSchema = z
@@ -40,6 +41,7 @@ async function applyPasswordAction(
   userId: string,
   action: SecurityAlertsPasswordAction,
   resetPasswordURL: string | undefined,
+  token: string,
 ): Promise<SecurityAlertsPasswordAction> {
   const sendResetPassword = ctx.context.options.emailAndPassword?.sendResetPassword;
   if (action === "none" || !sendResetPassword) return "none";
@@ -55,7 +57,6 @@ async function applyPasswordAction(
   }
 
   // The same link as `requestPasswordReset` sends.
-  const token = generateRandomString(24, "a-z", "A-Z", "0-9");
   const expiresIn = ctx.context.options.emailAndPassword?.resetPasswordTokenExpiresIn || 3600;
   await ctx.context.internalAdapter.createVerificationValue({
     identifier: `reset-password:${token}`,
@@ -197,6 +198,10 @@ export function createSecureAccountEndpoints(options: ResolvedSecurityAlertsOpti
         }
         const { userId } = data;
 
+        // Links sent before (to change the email, to reset the password) stop
+        // working, except the reset link sent below.
+        const resetToken = generateRandomString(24, "a-z", "A-Z", "0-9");
+        await markSecured(ctx.context, userId, resetToken);
         await internalAdapter.deleteUserSessions(userId);
         // Every device is new again: the next sign-ins alert (kept, not
         // deleted, so the next one isn't taken for the first sign-in).
@@ -211,8 +216,13 @@ export function createSecureAccountEndpoints(options: ResolvedSecurityAlertsOpti
           userId,
           config.password,
           config.resetPasswordURL,
+          resetToken,
         );
         const removed = data.undo ? await undoChange(ctx, userId, data.undo) : null;
+        // Again, in this order: someone may have signed in with the password
+        // until it was blocked, or still be doing so (see `isFromBeforeSecured`).
+        await markSecured(ctx.context, userId, resetToken);
+        await internalAdapter.deleteUserSessions(userId);
         // Whoever confirms may be signed in as this user in this browser.
         deleteSessionCookie(ctx);
 
