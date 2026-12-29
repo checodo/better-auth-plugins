@@ -1,4 +1,5 @@
 import type { BetterAuthPlugin } from "@better-auth/core";
+import { signInPluginsAfter } from "@repo/plugin-utils/plugin-order";
 import { mergeSchema } from "better-auth/db";
 import { version } from "../package.json";
 import { createAlerter, PLUGIN_ID } from "./alerts";
@@ -73,7 +74,13 @@ export const securityAlerts = (options: SecurityAlertsOptions) => {
           `[${PLUGIN_ID}] advanced.backgroundTasks isn't configured: password reset requests for existing emails answer slower than for unknown ones (better-auth's reset email and the password-reset-requested alert are sent first), which tells who has an account. Configure background tasks, or turn the alert off.`,
         );
       }
-      return { options: { databaseHooks: createDatabaseHooks(ctx, alert) } };
+      const later = signInPluginsAfter(ctx, PLUGIN_ID);
+      if (resolved.alerts["new-device"] && later.length > 0) {
+        ctx.logger.warn(
+          `[${PLUGIN_ID}] Put securityAlerts() after ${later.join(", ")} in "plugins": otherwise a sign-in that still waits for the second factor already counts, and makes its device a known one.`,
+        );
+      }
+      return { options: { databaseHooks: createDatabaseHooks(ctx, resolved, alert) } };
     },
     // mergeSchema changes the object it gets, so each instance gets a copy.
     schema: mergeSchema(structuredClone(securityAlertsSchema), options.schema),

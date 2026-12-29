@@ -208,7 +208,10 @@ the user signed in from before:
 
 Session rotations, impersonation by an admin, and failed sign-ins don't
 count. With [two-factor](https://better-auth.com/docs/plugins/2fa), one
-sign-in alerts once.
+sign-in alerts once, when the second factor was right. For that, put
+`securityAlerts()` after `twoFactor()` in `plugins`: otherwise the
+password alone already alerts and makes the device a known one. The
+plugin logs a warning at startup if the order is wrong.
 
 The plugin stores no user agent or IP address of its own: `knownDevice`
 holds a hash of the browser family, OS family, and (with
@@ -273,7 +276,10 @@ valid for 7 days (`secureAccount.expiresIn`). It works in three steps:
    anyone out.
 2. Your page asks the user to confirm.
 3. On confirmation, it calls `secureAccount` with the token, which:
-   - signs out every session of the user, everywhere;
+   - signs out every session of the user, everywhere, and refuses
+     sign-ins and password changes that are still running;
+   - makes links sent before stop working: better-auth's links to change
+     or verify the email, and to reset the password;
    - makes every device new again, so the next sign-in from any of them
      alerts;
    - removes what the alert was about, if an attacker could sign in with
@@ -355,6 +361,12 @@ mailbox: if a user moved away from an address someone else took over,
 `"restore"` hands the account to whoever holds it. Choose what fits your
 users; with `"keep"`, changing the address back is up to your support.
 
+<Callout type="warn">
+With `"keep"`, an attacker who already changed the email gets the reset
+link, and can take the account back with it. Use `"restore"` unless your
+users often move away from old addresses.
+</Callout>
+
 Securing an account doesn't send alerts about its own changes, so the
 replaced address gets no `email-changed` alert.
 
@@ -392,6 +404,8 @@ It runs like `sendAlert` (in the background with
   like after any revoked session. The plugin can't reach that cookie;
   keep `maxAge` short (a minute or two) if you use the "This wasn't me"
   link, or turn the cookie cache off.
+- **A link the user asked for just before** stops working too, e.g. to
+  verify their email: they request a new one.
 - **Two-factor that was turned off** stays off; the user turns it on
   again after signing in.
 - **API keys in secondary storage** (the api-key plugin's `storage:
@@ -549,7 +563,9 @@ Table: `knownDevice`
   }}
 />
 
-The "This wasn't me" links use better-auth's own `verification` table.
+The "This wasn't me" links use better-auth's own `verification` table, and
+so does the time an account was last secured, kept until older links have
+expired.
 
 To rename the table or its columns, use the `schema` option:
 

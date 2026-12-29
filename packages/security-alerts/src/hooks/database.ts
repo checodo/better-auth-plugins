@@ -1,10 +1,13 @@
-import type { AuthContext, BetterAuthOptions } from "@better-auth/core";
+import type { AuthContext, BetterAuthOptions, GenericEndpointContext } from "@better-auth/core";
 import type { User } from "@better-auth/core/db";
 import { createNewUserMemory, createUserChangeTracker } from "@repo/plugin-utils/user-changes";
 import { eraseOnUserDelete } from "@repo/plugin-utils/user-data";
 import type { Alerter } from "../alerts";
 import { PLUGIN_ID } from "../alerts";
 import { deleteDevices } from "../devices";
+import { isFromBeforeSecured, securedMeanwhile } from "../secured";
+import type { ResolvedSecurityAlertsOptions } from "../types";
+import { passwordResetUserIdOf } from "./paths";
 
 /** Providers whose accounts aren't "linked accounts": the password is its own alert. */
 const NOT_LINKED_PROVIDERS = new Set(["credential"]);
@@ -16,14 +19,22 @@ export function maskEmail(email: string): string {
   return `${email.slice(0, 1)}***${email.slice(at)}`;
 }
 
+/** The user whose password the request sets: their own, or with a reset token or OTP. */
+const passwordOwner = (context: GenericEndpointContext): string | undefined =>
+  context.path === "/change-password"
+    ? context.context.session?.user.id
+    : passwordResetUserIdOf(context);
+
 /**
  * Alerts about users and accounts, however they change (any endpoint, any
  * plugin, server-side calls with a request): changed emails, two-factor
  * turned off, linked accounts. Also forgets a deleted user's devices
- * (databases without foreign keys don't cascade).
+ * (databases without foreign keys don't cascade), and stops requests that
+ * were still running when the account was secured.
  */
 export function createDatabaseHooks(
   authContext: AuthContext,
+  options: ResolvedSecurityAlertsOptions,
   alert: Alerter,
 ): BetterAuthOptions["databaseHooks"] {
   const userChanges = createUserChangeTracker(authContext);
@@ -75,7 +86,35 @@ export function createDatabaseHooks(
         ),
       },
     },
+    ...(options.secureAccount
+      ? {
+          session: {
+            create: {
+              // After, not before: securing the account deletes the sessions
+              // last, so a session is either deleted there or noticed here.
+              after: async (session, context) => {
+                if (!(await isFromBeforeSecured(context, session.userId))) return;
+                await authContext.internalAdapter.deleteSession(session.token);
+                throw securedMeanwhile();
+              },
+            },
+          },
+        }
+      : {}),
     account: {
+      ...(options.secureAccount
+        ? {
+            update: {
+              before: async (account, context) => {
+                if (!account.password || !context) return;
+                const userId = passwordOwner(context);
+                if (userId && (await isFromBeforeSecured(context, userId))) {
+                  throw securedMeanwhile();
+                }
+              },
+            },
+          }
+        : {}),
       create: {
         after: async (account, context) => {
           // The first account of a new user is part of the sign-up.

@@ -1,4 +1,8 @@
-import type { BetterAuthPlugin, HookEndpointContext } from "@better-auth/core";
+import type {
+  BetterAuthPlugin,
+  GenericEndpointContext,
+  HookEndpointContext,
+} from "@better-auth/core";
 import type { User } from "@better-auth/core/db";
 import { isAPIError } from "@better-auth/core/utils/is-api-error";
 import {
@@ -12,6 +16,7 @@ import { createAuthMiddleware, getSessionFromCtx } from "better-auth/api";
 import type { Alerter } from "../alerts";
 import { PLUGIN_ID } from "../alerts";
 import { handleSignIn } from "../devices";
+import { EMAILED_TOKEN_PATHS, refuseOldTokens, rememberStart } from "../secured";
 import type { ResolvedSecurityAlertsOptions } from "../types";
 
 type Body = Record<string, unknown>;
@@ -24,6 +29,13 @@ interface LookedUp {
   userId?: string | undefined;
   passkeyName?: string | null | undefined;
 }
+
+/** The user of the password reset this request is, if it is one. */
+export const passwordResetUserIdOf = (ctx: GenericEndpointContext): string | undefined =>
+  PASSWORD_RESET_PATHS.has(ctx.path)
+    ? ((ctx.context as unknown as Record<string, unknown>)[LOOKED_UP_KEY] as LookedUp | undefined)
+        ?.userId
+    : undefined;
 
 /** Endpoints handled here, besides sign-ins (any endpoint that creates a session). */
 const PATHS = new Set([
@@ -54,6 +66,18 @@ export function createPathHooks(
 ): NonNullable<BetterAuthPlugin["hooks"]> {
   return {
     before: [
+      ...(options.secureAccount
+        ? [
+            {
+              matcher: (context: HookEndpointContext) => !!context.path,
+              handler: createAuthMiddleware(async (ctx) => {
+                rememberStart(ctx);
+                // Not caught: if the check fails, an old link must not work.
+                if (EMAILED_TOKEN_PATHS.has(ctx.path)) return refuseOldTokens(ctx);
+              }),
+            },
+          ]
+        : []),
       {
         matcher: (context: HookEndpointContext) => !!context.path && PATHS.has(context.path),
         handler: createAuthMiddleware(async (ctx) => {

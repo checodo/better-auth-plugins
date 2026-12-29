@@ -240,13 +240,14 @@ upgraded.
 Helpers that two or more plugins need live in `packages/plugin-utils`,
 imported by subpath:
 
-| Import                          | What                                                                                                                                             |
-| ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `@repo/plugin-utils/admin`      | `isAdmin(user, options)` and `resolveAdminOptions(options)`: the `adminRoles` / `adminUserIds` check (comma-separated roles of the admin plugin) |
-| `@repo/plugin-utils/audit`      | `recordAuditEvent(event)`: records an event in the audit log plugin through `getPlugin("audit-log")`, if the app uses it                         |
-| `@repo/plugin-utils/callbacks`  | `runCallback(ctx, pluginId, name, fn)`: runs a user callback via `runInBackgroundOrAwait`, logs its errors                                       |
-| `@repo/plugin-utils/options`    | `createFail(pluginId)`: throws `[plugin] message` for invalid options                                                                            |
-| `@repo/plugin-utils/pagination` | `paginationQuery({ defaultLimit, maxLimit })`: `limit` / `offset` query fields                                                                   |
+| Import                            | What                                                                                                                                             |
+| --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `@repo/plugin-utils/admin`        | `isAdmin(user, options)` and `resolveAdminOptions(options)`: the `adminRoles` / `adminUserIds` check (comma-separated roles of the admin plugin) |
+| `@repo/plugin-utils/audit`        | `recordAuditEvent(event)`: records an event in the audit log plugin through `getPlugin("audit-log")`, if the app uses it                         |
+| `@repo/plugin-utils/callbacks`    | `runCallback(ctx, pluginId, name, fn)`: runs a user callback via `runInBackgroundOrAwait`, logs its errors                                       |
+| `@repo/plugin-utils/options`      | `createFail(pluginId)`: throws `[plugin] message` for invalid options                                                                            |
+| `@repo/plugin-utils/pagination`   | `paginationQuery({ defaultLimit, maxLimit })`: `limit` / `offset` query fields                                                                   |
+| `@repo/plugin-utils/plugin-order` | `signInPluginsAfter(ctx, pluginId)`: plugins like `twoFactor` listed after a plugin that reads sign-ins, for a warning at startup                |
 
 How it works:
 

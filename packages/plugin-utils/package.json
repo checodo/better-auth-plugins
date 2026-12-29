@@ -13,6 +13,7 @@
     "./options": "./src/options.ts",
     "./pagination": "./src/pagination.ts",
     "./password-reset": "./src/password-reset.ts",
+    "./plugin-order": "./src/plugin-order.ts",
     "./sign-in": "./src/sign-in.ts",
     "./user-changes": "./src/user-changes.ts",
     "./user-data": "./src/user-data.ts"
