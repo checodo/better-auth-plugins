@@ -62,15 +62,15 @@
     "zod": "catalog:"
   },
   "devDependencies": {
-    "@better-auth/api-key": "1.7.31",
+    "@better-auth/api-key": "1.7.32",
     "@better-auth/core": "catalog:",
-    "@better-auth/passkey": "1.7.31",
+    "@better-auth/passkey": "1.7.32",
     "@checodo/better-auth-audit-log": "workspace:*",
     "@repo/plugin-utils": "workspace:*",
     "@repo/tooling": "workspace:*",
     "@types/node": "catalog:",
     "better-auth": "catalog:",
-    "tsdown": "^0.23.10",
+    "tsdown": "^0.23.13",
     "typescript": "catalog:",
     "vitest": "catalog:"
   },
